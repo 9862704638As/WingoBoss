@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daman Wingo System</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #22c55e;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 10px;
+    background: #334155;
+    border-radius: 8px;
+}
+
+.history {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.green { color: #22c55e; }
+.red { color: #ef4444; }
+.violet { color: violet; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Daman Wingo System</h2>
+
+    <input type="number" id="period" placeholder="Enter Period Number">
+    <br>
+    <button onclick="calculate()">Get Result</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="history">
+        <h3>Last Results</h3>
+        <ul id="historyList"></ul>
+    </div>
+</div>
+
+<script>
+let history = [];
+
+function calculate() {
+    let period = document.getElementById("period").value;
+
+    if(period == "" || period == 0) return;
+
+    let number = (period * 7 + 3) % 10;
+
+    let size = (number >= 5) ? "BIG" : "SMALL";
+
+    let color = "";
+    let colorClass = "";
+
+    if(number == 0 || number == 5) {
+        color = "VIOLET";
+        colorClass = "violet";
+    }
+    else if(number % 2 == 0) {
+        color = "RED";
+        colorClass = "red";
+    }
+    else {
+        color = "GREEN";
+        colorClass = "green";
+    }
+
+    // Show result
+    document.getElementById("result").innerHTML = `
+        <p>Period: ${period}</p>
+        <p>Number: ${number}</p>
+        <p>Size: ${size}</p>
+        <p class="${colorClass}">Color: ${color}</p>
+    `;
+
+    // Store history
+    history.unshift({
+        number, size, color
+    });
+
+    if(history.length > 10) {
+        history.pop();
+    }
+
+    displayHistory();
+}
+
+function displayHistory() {
+    let list = document.getElementById("historyList");
+    list.innerHTML = "";
+
+    history.forEach((item, index) => {
+        list.innerHTML += `
+            <li>${index+1} → ${item.number} (${item.size}, ${item.color})</li>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
